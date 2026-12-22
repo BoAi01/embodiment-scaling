@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scaling Embodiments for Robot Manipulation</title>
+<meta name="description" content="Scaling embodiments unlocks broad cross-embodiment transfer: one policy, trained on 86,000 generated embodiments, transfers zero-shot to unseen real robots under joint position control.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://albertboai.com/embodiment-scaling/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scaling Embodiments for Robot Manipulation">
+<meta property="og:description" content="One policy, trained on 86,000 generated embodiments, transfers zero-shot to unseen real robots under joint position control.">
+<meta property="og:url" content="https://albertboai.com/embodiment-scaling/">
+<meta property="og:image" content="https://albertboai.com/embodiment-scaling/media/v7/film.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ff6a13'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/v7/hero_1920.jpg?v=14" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(d){d.classList.add("js");if(/[?#&,]shot/.test(location.href))d.classList.add("shot")})(document.documentElement)</script>
+<script src="assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" aria-label="Site">
+  <a class="nav-title" href="#top">Scaling Embodiments<span> for Robot Manipulation</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#idea">Idea</a>
+    <a href="#real">Real deployment</a>
+    <a href="#scaling">Scaling study</a>
+    <a href="#video">Video</a>
+  </nav>
+  <a class="pill solid" href="https://arxiv.org/abs/2612.31577">Paper</a>
+</header>
+
+<main id="main">
+
+<!-- 1 HERO: the poster paints at once; site.js attaches the video (1920 or 1280 wide) after first paint -->
+<section class="hero" id="top">
+  <div class="hero-stage">
+    <img class="bg-poster" src="media/v7/hero_1920.jpg?v=14" data-fallback="media/v7/hero.jpg?v=14" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src=this.getAttribute('data-fallback')">
+    <video class="clip bg-video" data-bg data-play="loop" data-seam muted loop playsinline preload="none" disablepictureinpicture width="1920" height="1080" aria-label="A flight over a field of sampled embodiments, each at work at its own table in simulation."></video>
+    <div class="hero-panel"><h1>Scaling Embodiments <span>for Robot Manipulation</span></h1></div>
+    <button class="vbtn" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/><path class="i-play" d="M5 2.8v12.4L15 9z"/></svg></button>
+  </div>
+  <div class="wrap hero-meta">
+    <p class="authors"><span data-author="Bo Ai">Bo Ai</span><sup>*1</sup>, <span data-author="Shresth Grover">Shresth Grover</span><sup>*2</sup>, <span data-author="Darin Djapri">Darin Djapri</span><sup>1</sup>, <span data-author="Etienne Casanova">Etienne Casanova</span><sup>1</sup>, <span data-author="Marcel Torne">Marcel Torne</span><sup>1</sup>, <span data-author="Yixuan Huang">Yixuan Huang</span><sup>2</sup>, <span data-author="Jiankai Sun">Jiankai Sun</span><sup>1</sup>, <span data-author="Tom Silver">Tom Silver</span><sup>2</sup>, <span data-author="Anirudha Majumdar">Anirudha Majumdar</span><sup>2</sup>, <span data-author="Dhruv Shah">Dhruv Shah</span><sup>2</sup>, <span data-author="Chelsea Finn">Chelsea Finn</span><sup>1</sup></p>
+    <p class="affil"><span><sup>1</sup>Stanford University</span> <span><sup>2</sup>Princeton University</span> <span><sup>*</sup>Equal contribution</span></p>
+    <div class="links">
+      <a class="chip" href="https://arxiv.org/abs/2612.31577">Paper</a>
+      <a class="chip" href="#video"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z"/></svg>Video</a>
+      <span class="chip off" role="link" aria-disabled="true">Code <small>soon</small></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 VIDEO: the teaser video under the one-line summary -->
+<section class="sec tldr" id="video">
+  <div class="wrap-mid head">
+    <h2 class="hx rv">Scaling embodiments unlocks broad <span class="nb">cross-embodiment</span> transfer.</h2>
+    <p class="kicker rv">Teaser video · 1:26</p>
+  </div>
+  <div class="wrap-mid player rv">
+    <video controls muted playsinline preload="none" poster="media/v7/film_poster.jpg" width="1600" height="900" aria-label="The video: the idea, the real robots at Stanford and Princeton, and the authors."><source src="media/v7/film.mp4?v=14" type="video/mp4"></video>
+  </div>
+</section>
+
+<!-- 3 THE CHALLENGE -->
+<section class="why" id="why">
+  <div class="wrap-mid">
+    <h2 class="why-h rv"><span class="lead">A fundamental challenge in <span class="nb">cross-embodiment</span> transfer:</span> real-world data covers only a few dozen embodiments.</h2>
+    <p class="why-q rv">How much transfer can ~10<sup>1</sup> embodiments give in a ~10<sup>2</sup>-dimensional design space?</p>
+  </div>
+</section>
+
+<!-- 4 THE IDEA -->
+<section class="sec idea" id="idea">
+  <div class="wrap-mid head">
+    <h2 class="hx rv"><span class="lead">The idea:</span> generate diverse embodiments, faithful to real-world designs, for policy learning.</h2>
+  </div>
+
+  <article class="wrap step wide" id="step-1">
+    <div class="step-t">
+      <h3 class="hs rv">Real robot arms</h3>
+      <p class="step-p rv">Arms widely used in robot learning, each with its kinematic, inertial and controller parameters.</p>
+    </div>
+    <!-- the gallery is built by site.js from arms360.json; without it the line-up clip stays -->
+    <div class="arms rv" id="arms" hidden>
+      <div class="arms-grid" id="armsGrid"></div>
+      <p class="arms-foot"><button class="chip sm" id="armsMore" type="button" aria-expanded="false" hidden>Show all arms</button></p>
+    </div>
+    <div class="clipbox low rv" id="armsClip">
+      <video class="clip" data-play="once" muted playsinline preload="none" disablepictureinpicture poster="media/v7/arms.jpg" width="1600" height="900" aria-label="Real robot arms standing side by side at true scale, each with its name under it."><source src="media/v7/arms.mp4" type="video/mp4"></video>
+    </div>
+  </article>
+
+  <article class="wrap step" id="step-2">
+    <div class="step-t">
+      <h3 class="hs rv">Construct a distribution over embodiments</h3>
+      <p class="step-p rv">Fitted to the real arms; every sample is a new, physically consistent embodiment.</p>
+      <p class="legend rv"><span><i class="dot navy"></i>Real arms</span><span><i class="dot orange"></i>Sampled embodiments</span></p>
+    </div>
+    <div class="clipbox edge low2 rv">
+      <video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/fit.jpg?v=14" width="1600" height="900" aria-label="The real arms fold into navy points, a density surface rises beneath them, and sampled embodiments appear as orange points."><source src="media/v7/fit.mp4?v=14" type="video/mp4"></video>
+      <button class="vbtn" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/><path class="i-play" d="M5 2.8v12.4L15 9z"/></svg></button>
+    </div>
+    <!-- drawn by site.js from dist.json; hidden until that file loads -->
+    <details class="more step-x" id="dist" hidden>
+      <summary><span>The distribution</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="dist-body">
+        <p class="more-note">A subset of the sampled variables. <span class="key"><i class="tick"></i>Real arms</span> <span class="key"><i class="swatch"></i>Fitted distribution</span></p>
+        <div class="dist-grid" id="distGrid"></div>
+      </div>
+    </details>
+  </article>
+
+  <article class="wrap step" id="step-3">
+    <div class="step-t">
+      <h3 class="hs rv">Sample new embodiments from the distribution</h3>
+      <p class="step-p rv">Samples differ in sensing, kinematics, dynamics, actuation and control.</p>
+    </div>
+    <div class="clipbox rv">
+      <video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/variations.jpg?v=14" width="1600" height="900" aria-label="The camera visits groups of points, one axis at a time. Each point opens a card with one sampled embodiment: two base camera placements; six, seven and five joints on mobile and fixed bases; mass near the base or along the arm; a quasi-direct drive and a precision gearbox; and three controllers that overshoot, track closely, or lag behind their commands."><source src="media/v7/variations.mp4?v=14" type="video/mp4"></video>
+      <button class="vbtn" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/><path class="i-play" d="M5 2.8v12.4L15 9z"/></svg></button>
+    </div>
+    <details class="more step-x" id="sampled">
+      <summary><span>What is sampled</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <!-- the viewer is built by site.js from viewer.json; without it the list below stays -->
+      <div class="vw" id="viewer" hidden></div>
+      <div class="vars" id="varsList">
+        <p class="more-note">The sampled variables, as listed in the paper’s appendix.</p>
+        <div class="vars-cols">
+          <div><h4>Discrete</h4><dl class="vlist" data-vars="discrete"></dl></div>
+          <div><h4>Continuous</h4><dl class="vlist" data-vars="continuous"></dl></div>
+        </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="wrap step" id="step-4">
+    <div class="step-t">
+      <h3 class="hs rv">Collect demonstrations with every embodiment</h3>
+      <p class="step-p rv">A motion planner solves each task; the robot’s own controller executes it.</p>
+    </div>
+    <div class="clipbox edge low2 rv">
+      <video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/field.jpg?v=14" width="1600" height="900" aria-label="A field of sampled embodiments, each at its own table, replaying recorded scripted demonstrations in simulation; the camera then flies over the field."><source src="media/v7/field.mp4?v=14" type="video/mp4"></video>
+      <button class="vbtn" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/><path class="i-play" d="M5 2.8v12.4L15 9z"/></svg></button>
+    </div>
+    <dl class="facts step-x rv">
+      <div><dt>Embodiments</dt><dd><b data-fact="generated">86,000</b></dd></div>
+      <div><dt>Demonstrations</dt><dd><b data-fact="demosShort">1.4M</b></dd></div>
+      <div><dt>Action space</dt><dd><b>Joint position targets</b></dd></div>
+      <div><dt>Tasks</dt><dd>Pick-and-place, whole-arm drawer closing, drawer opening</dd></div>
+      <div><dt>Environments</dt><dd>Real-to-sim reconstructions of our labs; MolmoBot household scenes (ProcTHOR and Holodeck houses, Objaverse objects)</dd></div>
+      <div><dt>Expert</dt><dd>Motion planner</dd></div>
+    </dl>
+  </article>
+</section>
+
+<!-- 5 POLICY -->
+<section class="sec band" id="policy">
+  <div class="wrap policy">
+    <div class="policy-t">
+      <h2 class="hs rv">One policy, conditioned on the embodiment</h2>
+      <p class="step-p rv">The robot’s physical parameters enter the policy as one extra token, and the policy outputs joint position targets.</p>
+    </div>
+    <figure class="diagram rv">
+      <svg class="dg dg-h" viewBox="0 0 640 250" role="img" aria-labelledby="dgTitle">
+        <title id="dgTitle">Camera images, an instruction, the joint state and the embodiment token enter a vision-language backbone; an action expert trained by flow matching outputs a chunk of joint position targets.</title>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#86868b"/></marker></defs>
+        <g class="dg-in">
+          <rect x="0" y="14" width="140" height="36" rx="18"/><text x="70" y="37">Camera images</text>
+          <rect x="0" y="62" width="140" height="36" rx="18"/><text x="70" y="85">Instruction</text>
+          <rect x="0" y="110" width="140" height="36" rx="18"/><text x="70" y="133">Joint state</text>
+        </g>
+        <g class="dg-tok">
+          <rect x="0" y="166" width="140" height="62" rx="16"/>
+          <text x="70" y="190">Embodiment token</text>
+          <g class="cells" transform="translate(22 202)"><rect width="12" height="11" rx="2.5" opacity=".85"/><rect x="12" width="12" height="11" opacity=".3"/><rect x="24" width="12" height="11" opacity=".6"/><rect x="36" width="12" height="11"/><rect x="48" width="12" height="11" opacity=".2"/><rect x="60" width="12" height="11" opacity=".7"/><rect x="72" width="12" height="11" opacity=".45"/><rect x="84" width="12" height="11" rx="2.5" opacity=".9"/></g>
+        </g>
+        <g class="dg-ar">
+          <path d="M146 32C170 32 166 100 190 108" marker-end="url(#ah)"/>
+          <path d="M146 80C168 80 170 112 190 117" marker-end="url(#ah)"/>
+          <path d="M146 128C166 128 170 128 190 126" marker-end="url(#ah)"/>
+          <path class="o" d="M146 197C172 197 166 142 190 135" marker-end="url(#ah)"/>
+        </g>
+        <g class="dg-box">
+          <rect x="196" y="46" width="176" height="150" rx="18"/>
+          <text class="t" x="284" y="88">Vision-language</text><text class="t" x="284" y="107">backbone</text>
+          <g transform="translate(213 132)"><rect width="11" height="10" rx="2.5"/><rect x="15" width="11" height="10" rx="2.5"/><rect x="30" width="11" height="10" rx="2.5"/><rect class="d" x="45" width="11" height="10" rx="2.5"/><rect class="d" x="60" width="11" height="10" rx="2.5"/><rect class="d" x="75" width="11" height="10" rx="2.5"/><rect class="d" x="90" width="11" height="10" rx="2.5"/><rect class="d" x="105" width="11" height="10" rx="2.5"/><rect class="o" x="131" width="11" height="10" rx="2.5"/></g>
+          <text class="s" x="284" y="166">Prefix tokens</text>
+        </g>
+        <path class="dg-ar1" d="M378 121H400" marker-end="url(#ah)"/>
+        <g class="dg-box">
+          <rect x="406" y="81" width="112" height="80" rx="18"/>
+          <text class="t" x="462" y="118">Action expert</text>
+          <text class="s" x="462" y="137">flow matching</text>
+        </g>
+        <path class="dg-ar1" d="M524 121H544" marker-end="url(#ah)"/>
+        <g class="dg-out">
+          <g transform="translate(551 92)"><rect width="14" height="12" rx="3"/><rect x="18" width="14" height="12" rx="3"/><rect x="36" width="14" height="12" rx="3"/><rect x="54" width="14" height="12" rx="3"/><rect x="72" width="14" height="12" rx="3"/></g>
+          <text class="t" x="594" y="128">Joint position</text><text class="t" x="594" y="146">targets</text>
+          <text class="s" x="594" y="165">next H steps</text>
+        </g>
+      </svg>
+      <svg class="dg dg-v" viewBox="0 0 360 428" role="img" aria-labelledby="dgTitleV">
+        <title id="dgTitleV">Camera images, an instruction, the joint state and the embodiment token enter a vision-language backbone; an action expert trained by flow matching outputs a chunk of joint position targets.</title>
+        <defs><marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#86868b"/></marker></defs>
+        <g class="dg-in">
+          <rect x="0" y="0" width="174" height="44" rx="22"/><text x="87" y="27">Camera images</text>
+          <rect x="186" y="0" width="174" height="44" rx="22"/><text x="273" y="27">Instruction</text>
+          <rect x="0" y="56" width="174" height="44" rx="22"/><text x="87" y="83">Joint state</text>
+        </g>
+        <g class="dg-tok">
+          <rect x="186" y="56" width="174" height="58" rx="18"/>
+          <text x="273" y="78">Embodiment token</text>
+          <g class="cells" transform="translate(225 90)"><rect width="12" height="11" rx="2.5" opacity=".85"/><rect x="12" width="12" height="11" opacity=".3"/><rect x="24" width="12" height="11" opacity=".6"/><rect x="36" width="12" height="11"/><rect x="48" width="12" height="11" opacity=".2"/><rect x="60" width="12" height="11" opacity=".7"/><rect x="72" width="12" height="11" opacity=".45"/><rect x="84" width="12" height="11" rx="2.5" opacity=".9"/></g>
+        </g>
+        <g class="dg-ar"><path d="M180 122V144" marker-end="url(#ahv)"/></g>
+        <g class="dg-box">
+          <rect x="40" y="150" width="280" height="104" rx="20"/>
+          <text class="t" x="180" y="186">Vision-language backbone</text>
+          <g transform="translate(109 204)"><rect width="11" height="10" rx="2.5"/><rect x="15" width="11" height="10" rx="2.5"/><rect x="30" width="11" height="10" rx="2.5"/><rect class="d" x="45" width="11" height="10" rx="2.5"/><rect class="d" x="60" width="11" height="10" rx="2.5"/><rect class="d" x="75" width="11" height="10" rx="2.5"/><rect class="d" x="90" width="11" height="10" rx="2.5"/><rect class="d" x="105" width="11" height="10" rx="2.5"/><rect class="o" x="131" width="11" height="10" rx="2.5"/></g>
+          <text class="s" x="180" y="236">Prefix tokens</text>
+        </g>
+        <path class="dg-ar1" d="M180 260V282" marker-end="url(#ahv)"/>
+        <g class="dg-box">
+          <rect x="90" y="288" width="180" height="66" rx="20"/>
+          <text class="t" x="180" y="318">Action expert</text>
+          <text class="s" x="180" y="338">flow matching</text>
+        </g>
+        <path class="dg-ar1" d="M180 360V380" marker-end="url(#ahv)"/>
+        <g class="dg-out">
+          <g transform="translate(137 388)"><rect width="14" height="12" rx="3"/><rect x="18" width="14" height="12" rx="3"/><rect x="36" width="14" height="12" rx="3"/><rect x="54" width="14" height="12" rx="3"/><rect x="72" width="14" height="12" rx="3"/></g>
+          <text class="t" x="180" y="422">Joint position targets, next H steps</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- 6a RESULTS: SIMULATION -->
+<section class="sec sim" id="sim">
+  <div class="wrap-mid head">
+    <h2 class="hx rv">Zero-shot transfer to unseen robots in simulation</h2>
+    <p class="lede rv">One policy, on models of real arms and on held-out sampled embodiments.</p>
+  </div>
+  <div class="wrap-mid">
+    <div class="clipbox edge rv">
+      <video class="clip" data-play="loop" data-seam muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/sim.jpg" width="1600" height="900" aria-label="A field of work cells in simulation. One policy solves a task on models of real arms, each named on its table, and then on held-out sampled robots."><source src="media/v7/sim.mp4" type="video/mp4"></video>
+      <button class="vbtn" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/><path class="i-play" d="M5 2.8v12.4L15 9z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- 6b RESULTS: REAL WORLD -->
+<section class="sec real" id="real">
+  <div class="wrap-mid head">
+    <h2 class="hx rv">Zero-shot transfer to unseen robots in the real world</h2>
+    <p class="tagline rv"><span class="tag">Joint position control</span></p>
+  </div>
+
+  <div class="wrap robot">
+    <p class="site stanford rv"><i class="dot"></i>Stanford<span class="speed"><span data-fact="tileSpeed">3</span>× speed</span></p>
+    <div class="tiles rv">
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/xarm7_drawer_wide.jpg" width="720" height="540" aria-label="An xArm7 on a mobile base holds a plate of food in its gripper and pushes a kitchen drawer shut with its elbow."><source src="media/v7/real/xarm7_drawer_wide.mp4" type="video/mp4"></video><span class="vtag">Third-person view</span></div><figcaption><b>xArm7 on TidyBot++</b>Close the drawer with the elbow</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/xarm7_drawer_base.jpg" width="640" height="480" aria-label="The same drawer closing, seen from the camera on the mobile base."><source src="media/v7/real/xarm7_drawer_base.mp4" type="video/mp4"></video><span class="vtag">Base camera</span></div><figcaption><b>xArm7 on TidyBot++</b>The same run</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/xarm7_drawer_wrist.jpg" width="640" height="480" aria-label="The same drawer closing, seen from the wrist camera, with the held plate in view."><source src="media/v7/real/xarm7_drawer_wrist.mp4" type="video/mp4"></video><span class="vtag">Wrist camera</span></div><figcaption><b>xArm7 on TidyBot++</b>The same run</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/xarm7_drawer_open.jpg" width="640" height="480" aria-label="The xArm7 on its mobile base grasps a kitchen drawer by the handle and pulls it open."><source src="media/v7/real/xarm7_drawer_open.mp4" type="video/mp4"></video><span class="vtag">Third-person view</span></div><figcaption><b>xArm7 on TidyBot++</b>Open the drawer</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="wrap robot">
+    <p class="site princeton rv"><i class="dot"></i>Princeton</p>
+    <div class="tiles rv">
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/kinova_banana_on_plate.jpg" width="640" height="480" aria-label="A Kinova Gen3 arm puts a banana on a plate."><source src="media/v7/real/kinova_banana_on_plate.mp4" type="video/mp4"></video></div><figcaption><b>Kinova Gen3 on TidyBot++</b>Put the banana on the plate</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/kinova_bowl_on_plate.jpg" width="640" height="480" aria-label="A Kinova Gen3 arm puts a bowl on a plate."><source src="media/v7/real/kinova_bowl_on_plate.mp4" type="video/mp4"></video></div><figcaption><b>Kinova Gen3 on TidyBot++</b>Put the bowl on the plate</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/kinova_fold_cloth_edge.jpg" width="640" height="480" aria-label="A Kinova Gen3 arm folds the edge of a cloth."><source src="media/v7/real/kinova_fold_cloth_edge.mp4" type="video/mp4"></video></div><figcaption><b>Kinova Gen3 on TidyBot++</b>Fold the edge of the cloth</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/kinova_screwdriver_on_plate.jpg" width="640" height="480" aria-label="A Kinova Gen3 arm puts a screwdriver on a plate."><source src="media/v7/real/kinova_screwdriver_on_plate.mp4" type="video/mp4"></video></div><figcaption><b>Kinova Gen3 on TidyBot++</b>Put the screwdriver on the plate</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/yam_fold_towel.jpg" width="640" height="480" aria-label="A YAM arm folds a towel."><source src="media/v7/real/yam_fold_towel.mp4" type="video/mp4"></video></div><figcaption><b>YAM</b>Fold the towel</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/yam_tissue_on_plate.jpg" width="640" height="480" aria-label="A YAM arm pulls a tissue from a box onto a plate."><source src="media/v7/real/yam_tissue_on_plate.mp4" type="video/mp4"></video></div><figcaption><b>YAM</b>Pull a tissue onto the plate</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/yam_tape_on_plate.jpg" width="640" height="480" aria-label="A YAM arm puts a roll of tape on a plate."><source src="media/v7/real/yam_tape_on_plate.mp4" type="video/mp4"></video></div><figcaption><b>YAM</b>Put the tape on the plate</figcaption></figure>
+      <figure class="rt"><div class="rt-v"><video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/real/yam_screwdriver_on_plate.jpg" width="640" height="480" aria-label="A YAM arm puts a screwdriver on a plate."><source src="media/v7/real/yam_screwdriver_on_plate.mp4" type="video/mp4"></video></div><figcaption><b>YAM</b>Put the screwdriver on the plate</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="wrap numbers rv">
+    <h3 class="take">Higher success than every baseline on every task.</h3>
+    <div class="bars" data-chart="real"></div>
+    <div class="chart-fb">
+      <table>
+        <caption>Real-world zero-shot success rate (%)</caption>
+        <thead><tr><th scope="col">Method</th>
+          <th scope="col"><span data-fact="real.platforms.0.name">TidyBot++ Kinova</span>, <span data-fact="real.platforms.0.task">Pick-place</span></th>
+          <th scope="col"><span data-fact="real.platforms.1.name">TidyBot++ xArm7</span>, <span data-fact="real.platforms.1.task">Whole-arm drawer closing</span></th>
+          <th scope="col"><span data-fact="real.platforms.2.name">YAM</span>, <span data-fact="real.platforms.2.task">Pick-place</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-fact="real.series.0">CORES</th><td data-fact="real.platforms.0.values.0">68</td><td data-fact="real.platforms.1.values.0">74</td><td data-fact="real.platforms.2.values.0">72</td></tr>
+          <tr><th scope="row" data-fact="real.series.1">RAX</th><td data-fact="real.platforms.0.values.1">20</td><td data-fact="real.platforms.1.values.1">0</td><td data-fact="real.platforms.2.values.1">64</td></tr>
+          <tr><th scope="row" data-fact="real.series.2">LAP</th><td data-fact="real.platforms.0.values.2">12</td><td data-fact="real.platforms.1.values.2">0</td><td data-fact="real.platforms.2.values.2">16</td></tr>
+          <tr><th scope="row" data-fact="real.series.3">OmniAct</th><td data-fact="real.platforms.0.values.3">0</td><td data-fact="real.platforms.1.values.3">0</td><td data-fact="real.platforms.2.values.3">10</td></tr>
+          <tr><th scope="row" data-fact="real.series.4">π<sub>0.5</sub></th><td data-fact="real.platforms.0.values.4">0</td><td data-fact="real.platforms.1.values.4">0</td><td data-fact="real.platforms.2.values.4">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fnote">Zero-shot success rate (%). <span data-fact="method">CORES</span> is ours.</p>
+  </div>
+</section>
+
+<!-- 6c RESULTS: SCALING STUDY -->
+<section class="sec band" id="scaling">
+  <div class="wrap-mid head">
+    <h2 class="hx rv">Scaling study: more training embodiments, better transfer</h2>
+    <p class="lede rv">On unseen embodiments, success rises from <span data-fact="d.drawerUnseenFirst">10</span>% with <span data-fact="d.drawerXFirst">49</span> training embodiments to <span data-fact="d.drawerUnseenLast">61</span>% with <span data-fact="d.drawerXLast">1,581</span>.</p>
+  </div>
+  <div class="wrap-mid charts rv">
+    <figure class="chart"><figcaption><b data-fact="scaling.drawer.label">Open drawer</b><span>Embodiments differ in joint layout, size, dynamics and controller gains</span></figcaption><div class="cx" data-chart="scaling" data-key="drawer" role="img"></div></figure>
+    <figure class="chart"><figcaption><b data-fact="scaling.pnp.label">Pick-and-place</b><span>Embodiments differ in control rate</span></figcaption><div class="cx" data-chart="scaling" data-key="pnp" role="img"></div></figure>
+  </div>
+  <div class="wrap-mid chart-fb">
+    <table>
+      <caption><span data-fact="scaling.drawer.label">Open drawer</span>: success rate (%) against training embodiments</caption>
+      <thead><tr><th scope="row">Training embodiments</th><th data-fact="scaling.drawer.x.0">49</th><th data-fact="scaling.drawer.x.1">99</th><th data-fact="scaling.drawer.x.2">198</th><th data-fact="scaling.drawer.x.3">395</th><th data-fact="scaling.drawer.x.4">790</th><th data-fact="scaling.drawer.x.5">1,581</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Unseen embodiments</th><td data-fact="scaling.drawer.unseen.0">10</td><td data-fact="scaling.drawer.unseen.1">19</td><td data-fact="scaling.drawer.unseen.2">32</td><td data-fact="scaling.drawer.unseen.3">38</td><td data-fact="scaling.drawer.unseen.4">50</td><td data-fact="scaling.drawer.unseen.5">61</td></tr>
+        <tr><th scope="row">Seen embodiments</th><td data-fact="scaling.drawer.seen.0">55</td><td data-fact="scaling.drawer.seen.1">63</td><td data-fact="scaling.drawer.seen.2">70</td><td data-fact="scaling.drawer.seen.3">70</td><td data-fact="scaling.drawer.seen.4">77</td><td data-fact="scaling.drawer.seen.5">82</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <caption><span data-fact="scaling.pnp.label">Pick-and-place</span>: success rate (%) against training embodiments</caption>
+      <thead><tr><th scope="row">Training embodiments</th><th data-fact="scaling.pnp.x.0">1</th><th data-fact="scaling.pnp.x.1">2</th><th data-fact="scaling.pnp.x.2">4</th><th data-fact="scaling.pnp.x.3">8</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Unseen embodiments</th><td data-fact="scaling.pnp.unseen.0">5</td><td data-fact="scaling.pnp.unseen.1">34</td><td data-fact="scaling.pnp.unseen.2">77</td><td data-fact="scaling.pnp.unseen.3">79</td></tr>
+        <tr><th scope="row">Seen embodiments</th><td data-fact="scaling.pnp.seen.0">13</td><td data-fact="scaling.pnp.seen.1">51</td><td data-fact="scaling.pnp.seen.2">78</td><td data-fact="scaling.pnp.seen.3">86</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 7 PAPER: the video's last slide -->
+<section class="paper" id="paper">
+  <div class="paper-bg" aria-hidden="true">
+    <img class="bg-poster" src="media/v7/hero_1920.jpg?v=14" data-fallback="media/v7/hero.jpg?v=14" alt="" width="1920" height="1080" decoding="async" loading="lazy" onerror="this.onerror=null;this.src=this.getAttribute('data-fallback')">
+    <video class="clip bg-video" data-bg data-play="loop" data-seam muted loop playsinline preload="none" disablepictureinpicture width="1920" height="1080" tabindex="-1"></video>
+  </div>
+  <div class="wrap paper-in">
+    <h2 class="paper-t rv">Scaling Embodiments <span>for Robot Manipulation</span></h2>
+    <ul class="people rv">
+      <li data-author="Bo Ai"><span class="ava" aria-hidden="true">BA</span><b>Bo Ai<sup>*</sup></b><small>Stanford</small></li>
+      <li data-author="Shresth Grover"><span class="ava" aria-hidden="true">SG</span><b>Shresth Grover<sup>*</sup></b><small>Princeton</small></li>
+      <li data-author="Darin Djapri"><span class="ava" aria-hidden="true">DD</span><b>Darin Djapri</b><small>Stanford</small></li>
+      <li data-author="Etienne Casanova"><span class="ava" aria-hidden="true">EC</span><b>Etienne Casanova</b><small>Stanford</small></li>
+      <li data-author="Marcel Torne"><span class="ava" aria-hidden="true">MT</span><b>Marcel Torne</b><small>Stanford</small></li>
+      <li data-author="Yixuan Huang"><span class="ava" aria-hidden="true">YH</span><b>Yixuan Huang</b><small>Princeton</small></li>
+      <li data-author="Jiankai Sun"><span class="ava" aria-hidden="true">JS</span><b>Jiankai Sun</b><small>Stanford</small></li>
+      <li data-author="Tom Silver"><span class="ava" aria-hidden="true">TS</span><b>Tom Silver</b><small>Princeton</small></li>
+      <li data-author="Anirudha Majumdar"><span class="ava" aria-hidden="true">AM</span><b>Anirudha Majumdar</b><small>Princeton</small></li>
+      <li data-author="Dhruv Shah"><span class="ava" aria-hidden="true">DS</span><b>Dhruv Shah</b><small>Princeton</small></li>
+      <li data-author="Chelsea Finn"><span class="ava" aria-hidden="true">CF</span><b>Chelsea Finn</b><small>Stanford</small></li>
+    </ul>
+    <p class="equal rv"><sup>*</sup>Equal contribution</p>
+    <p class="marks rv"><img class="m-stanford" src="assets/img/stanford.svg" width="640" height="134" alt="Stanford University" loading="lazy" decoding="async"><i></i><img class="m-princeton" src="assets/img/princeton.svg" width="250" height="64" alt="Princeton University" loading="lazy" decoding="async"></p>
+    <div class="links rv">
+      <a class="chip" href="https://arxiv.org/abs/2612.31577">Paper</a>
+      <span class="chip off" role="link" aria-disabled="true">Code <small>soon</small></span>
+    </div>
+    <div class="bib rv">
+      <div class="bib-head"><span>BibTeX</span><button class="copybtn" id="bibCopy" type="button" hidden>Copy</button></div>
+<pre id="bibText">@article{ai2026scaling,
+  title   = {Scaling Embodiments for Robot Manipulation},
+  author  = {Ai, Bo and Grover, Shresth and Djapri, Darin and Casanova, Etienne and
+             Torne, Marcel and Huang, Yixuan and Sun, Jiankai and Silver, Tom and
+             Majumdar, Anirudha and Shah, Dhruv and Finn, Chelsea},
+  journal = {arXiv preprint arXiv:2612.31577},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p data-fact="title">Scaling Embodiments for Robot Manipulation</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>

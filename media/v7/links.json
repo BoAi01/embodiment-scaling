@@ -1,0 +1,165 @@
+{
+ "authors": [
+  {
+   "name": "Bo Ai",
+   "slug": "bo-ai",
+   "affiliation": "Stanford University",
+   "url": "https://albertboai.com/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Given by Bo; also linked from the IRIS lab people page (irislab.stanford.edu/people.html).",
+   "photo": "assets/img/authors/bo-ai.jpg",
+   "photo_source": "https://albertboai.com/assets/img/isrr-malacca-photo-cropped.png"
+  },
+  {
+   "name": "Shresth Grover",
+   "slug": "shresth-grover",
+   "affiliation": "Princeton University",
+   "url": "https://shresthgrover.github.io/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Page states \"Visiting Researcher, PRISM Lab, Princeton University\"; lists papers co-authored with Bo Ai, Dhruv Shah and Anirudha Majumdar.",
+   "photo": "assets/img/authors/shresth-grover.jpg",
+   "photo_source": "https://shresthgrover.github.io/assets/img/prof_pic.jpg",
+   "scholar": "https://scholar.google.com/citations?user=KI128PgAAAAJ"
+  },
+  {
+   "name": "Darin Djapri",
+   "slug": "darin-djapri",
+   "affiliation": "Stanford University",
+   "url": "https://darinanthony.github.io/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Linked as his homepage from the IRIS lab people page (MS student); page states MSCS at Stanford, IRIS Lab, advised by Chelsea Finn.",
+   "photo": "assets/img/authors/darin-djapri.jpg",
+   "photo_source": "https://irislab.stanford.edu/images/people/darin_djapri.jpg",
+   "scholar": "https://scholar.google.com/citations?user=TXG-2c4AAAAJ"
+  },
+  {
+   "name": "Etienne Casanova",
+   "slug": "etienne-casanova",
+   "affiliation": "Stanford University",
+   "url": "https://www.linkedin.com/in/etienne-casanova",
+   "kind": "linkedin",
+   "confidence": "high",
+   "evidence": "Given by Bo on 2026-12-18.",
+   "photo": "assets/img/authors/etienne-casanova.jpg",
+   "photo_source": "Given by Bo on 2026-12-18.",
+   "candidate_github": "https://github.com/etmaca5"
+  },
+  {
+   "name": "Marcel Torne",
+   "slug": "marcel-torne",
+   "affiliation": "Stanford University",
+   "url": "https://marceltorne.github.io/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Linked from the IRIS lab people page (PhD student, \"Marcel Torne Villasevil\"); page states PhD student at Stanford.",
+   "photo": "assets/img/authors/marcel-torne.jpg",
+   "photo_source": "https://irislab.stanford.edu/images/people/marcel.jpg"
+  },
+  {
+   "name": "Yixuan Huang",
+   "slug": "yixuan-huang",
+   "affiliation": "Princeton University",
+   "url": "https://yixuanhuang98.github.io/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Page states \"Postdoctoral Research Associate at Princeton University, working with Professor Tom Silver\"; co-author of LAP with Shah and Majumdar.",
+   "photo": "assets/img/authors/yixuan-huang.jpg",
+   "photo_source": "https://yixuanhuang98.github.io/images/yixuan_huang_1.jpg",
+   "scholar": "https://scholar.google.com/citations?user=m0XFTIoAAAAJ"
+  },
+  {
+   "name": "Jiankai Sun",
+   "slug": "jiankai-sun",
+   "affiliation": "Stanford University",
+   "url": "https://web.stanford.edu/~jksun/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Linked as his homepage from the Stanford Multi-robot Systems Lab profile (msl.stanford.edu/people/jiankaisun, PhD candidate advised by Mac Schwager). The homepage itself returns HTTP 403 to automated clients, so it was not opened directly; check it in a browser.",
+   "photo": "assets/img/authors/jiankai-sun.jpg",
+   "photo_source": "https://msl.stanford.edu/images/people/jiankaisun.png"
+  },
+  {
+   "name": "Tom Silver",
+   "slug": "tom-silver",
+   "affiliation": "Princeton University",
+   "url": "https://tomsilver.github.io/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Page states Assistant Professor, Princeton University, Director of the PRPL lab.",
+   "photo": "assets/img/authors/tom-silver.jpg",
+   "photo_source": "https://tomsilver.github.io/assets/img/tomsilver4.jpg"
+  },
+  {
+   "name": "Anirudha Majumdar",
+   "slug": "anirudha-majumdar",
+   "affiliation": "Princeton University",
+   "url": "https://irom-lab.princeton.edu/majumdar/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Official IRoM Lab profile page: Associate Professor, Princeton University.",
+   "photo": "assets/img/authors/anirudha-majumdar.jpg",
+   "photo_source": "https://irom-lab.princeton.edu/assets/img/people/majumdar_anirudha.jpg"
+  },
+  {
+   "name": "Dhruv Shah",
+   "slug": "dhruv-shah",
+   "affiliation": "Princeton University",
+   "url": "https://dhruvshah.me/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Page states Assistant Professor at Princeton University leading the PRISM group (robodhruv.github.io redirects here).",
+   "photo": "assets/img/authors/dhruv-shah.jpg",
+   "photo_source": "https://dhruvshah.me/assets/DhruvShah25.jpg"
+  },
+  {
+   "name": "Chelsea Finn",
+   "slug": "chelsea-finn",
+   "affiliation": "Stanford University",
+   "url": "https://ai.stanford.edu/~cbfinn/",
+   "kind": "homepage",
+   "confidence": "high",
+   "evidence": "Stanford AI Lab homepage, \"Chelsea Finn, Stanford University\".",
+   "photo": "assets/img/authors/chelsea-finn.jpg",
+   "photo_source": "https://ai.stanford.edu/~cbfinn/_files/sail_headshot_left_facing_crop.jpg"
+  }
+ ],
+ "baselines": [
+  {
+   "name": "RAX",
+   "cite_key": "huang2026rax",
+   "title": "Scaling Online Exploration for Robot Agents",
+   "url": "https://robot-agent-exploration.com/",
+   "arxiv": "https://arxiv.org/abs/2610.22496",
+   "confidence": "high"
+  },
+  {
+   "name": "LAP",
+   "cite_key": "zha2026lap",
+   "title": "LAP: Language-Action Pre-Training Enables Zero-shot Cross-Embodiment Transfer",
+   "url": "https://lap-vla.github.io/",
+   "arxiv": "https://arxiv.org/abs/2602.10556",
+   "confidence": "high"
+  },
+  {
+   "name": "OmniAct",
+   "cite_key": "fan2026omniact",
+   "title": "OmniAct: One Policy, One Million Embodiments",
+   "url": "https://omniact.github.io/",
+   "arxiv": "https://arxiv.org/abs/2611.33158",
+   "confidence": "high"
+  },
+  {
+   "name": "\u03c00.5",
+   "cite_key": "black2025pi05",
+   "title": "\u03c00.5: a Vision-Language-Action Model with Open-World Generalization",
+   "url": "https://www.pi.website/blog/pi05",
+   "arxiv": "https://arxiv.org/abs/2504.16054",
+   "confidence": "medium"
+  }
+ ],
+ "confirmed": true,
+ "confirmed_note": "shown in the local preview for Bo to confirm; not yet confirmed for the public page"
+}

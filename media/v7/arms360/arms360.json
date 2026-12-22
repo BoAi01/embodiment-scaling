@@ -1,0 +1,497 @@
+[
+ {
+  "name": "M-710iC",
+  "slug": "m-710ic",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 2.073,
+  "dof": 6
+ },
+ {
+  "name": "UR20",
+  "slug": "ur20",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 1.825,
+  "dof": 6
+ },
+ {
+  "name": "CRX-10iA/L",
+  "slug": "crx-10ia-l",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 1.426,
+  "dof": 6
+ },
+ {
+  "name": "UR30",
+  "slug": "ur30",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 1.38,
+  "dof": 6
+ },
+ {
+  "name": "UR10e",
+  "slug": "ur10e",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 1.364,
+  "dof": 6
+ },
+ {
+  "name": "UR10",
+  "slug": "ur10",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 1.343,
+  "dof": 6
+ },
+ {
+  "name": "CRX-10iA",
+  "slug": "crx-10ia",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 1.256,
+  "dof": 6
+ },
+ {
+  "name": "UR16e",
+  "slug": "ur16e",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 1.023,
+  "dof": 6
+ },
+ {
+  "name": "Baxter",
+  "slug": "baxter",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 1.0,
+  "dof": 7
+ },
+ {
+  "name": "Sawyer",
+  "slug": "sawyer",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.983,
+  "dof": 7
+ },
+ {
+  "name": "UR5e",
+  "slug": "ur5e",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.969,
+  "dof": 6
+ },
+ {
+  "name": "Dobot CR5",
+  "slug": "dobot-cr5",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.953,
+  "dof": 6
+ },
+ {
+  "name": "UR5",
+  "slug": "ur5",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.95,
+  "dof": 6
+ },
+ {
+  "name": "iiwa14",
+  "slug": "iiwa14",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.946,
+  "dof": 7
+ },
+ {
+  "name": "Rizon 4",
+  "slug": "rizon-4",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.944,
+  "dof": 7
+ },
+ {
+  "name": "UFACTORY 850",
+  "slug": "ufactory-850",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.932,
+  "dof": 6
+ },
+ {
+  "name": "iiwa7",
+  "slug": "iiwa7",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.925,
+  "dof": 7
+ },
+ {
+  "name": "Gen3",
+  "slug": "gen3",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.906,
+  "dof": 7
+ },
+ {
+  "name": "Dobot Nova 5",
+  "slug": "dobot-nova-5",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.891,
+  "dof": 6
+ },
+ {
+  "name": "Panda",
+  "slug": "panda",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.858,
+  "dof": 7
+ },
+ {
+  "name": "FR3",
+  "slug": "fr3",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.858,
+  "dof": 7
+ },
+ {
+  "name": "JACO2 7",
+  "slug": "jaco2-7",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.825,
+  "dof": 7
+ },
+ {
+  "name": "Galaxea A1",
+  "slug": "galaxea-a1",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.79,
+  "dof": 6
+ },
+ {
+  "name": "xArm7",
+  "slug": "xarm7",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.772,
+  "dof": 7
+ },
+ {
+  "name": "reBot B601",
+  "slug": "rebot-b601",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.765,
+  "dof": 6
+ },
+ {
+  "name": "xArm5",
+  "slug": "xarm5",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.764,
+  "dof": 5
+ },
+ {
+  "name": "xArm6",
+  "slug": "xarm6",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.764,
+  "dof": 6
+ },
+ {
+  "name": "FANUC LR Mate",
+  "slug": "fanuc-lr-mate",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.747,
+  "dof": 6
+ },
+ {
+  "name": "Z1",
+  "slug": "z1",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.746,
+  "dof": 6
+ },
+ {
+  "name": "ViperX 300s",
+  "slug": "viperx-300s",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.676,
+  "dof": 6
+ },
+ {
+  "name": "Galaxea A1X",
+  "slug": "galaxea-a1x",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.674,
+  "dof": 6
+ },
+ {
+  "name": "Gen3 lite",
+  "slug": "gen3-lite",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.635,
+  "dof": 6
+ },
+ {
+  "name": "PiPER",
+  "slug": "piper",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.628,
+  "dof": 6
+ },
+ {
+  "name": "YAM",
+  "slug": "yam",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.626,
+  "dof": 6
+ },
+ {
+  "name": "ARX L5",
+  "slug": "arx-l5",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.615,
+  "dof": 6
+ },
+ {
+  "name": "WidowX AI",
+  "slug": "widowx-ai",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.613,
+  "dof": 6
+ },
+ {
+  "name": "RM75",
+  "slug": "rm75",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.61,
+  "dof": 7
+ },
+ {
+  "name": "RM65",
+  "slug": "rm65",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.61,
+  "dof": 6
+ },
+ {
+  "name": "DK1",
+  "slug": "dk1",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.609,
+  "dof": 6
+ },
+ {
+  "name": "UR3e",
+  "slug": "ur3e",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.601,
+  "dof": 6
+ },
+ {
+  "name": "OMY",
+  "slug": "omy",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.593,
+  "dof": 6
+ },
+ {
+  "name": "UR3",
+  "slug": "ur3",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.588,
+  "dof": 6
+ },
+ {
+  "name": "WidowX 250",
+  "slug": "widowx-250",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.57,
+  "dof": 6
+ },
+ {
+  "name": "ReactorX 200",
+  "slug": "reactorx-200",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.514,
+  "dof": 5
+ },
+ {
+  "name": "Lite 6",
+  "slug": "lite-6",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.506,
+  "dof": 6
+ },
+ {
+  "name": "OpenArm",
+  "slug": "openarm",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.457,
+  "dof": 7
+ },
+ {
+  "name": "PAROL6",
+  "slug": "parol6",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.438,
+  "dof": 6
+ },
+ {
+  "name": "COBOTTA",
+  "slug": "cobotta",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.398,
+  "dof": 6
+ },
+ {
+  "name": "myCobot 320",
+  "slug": "mycobot-320",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.39,
+  "dof": 6
+ },
+ {
+  "name": "Meca500",
+  "slug": "meca500",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.356,
+  "dof": 6
+ },
+ {
+  "name": "SO-101",
+  "slug": "so-101",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.312,
+  "dof": 5
+ },
+ {
+  "name": "OMX",
+  "slug": "omx",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.311,
+  "dof": 5
+ },
+ {
+  "name": "SO-100",
+  "slug": "so-100",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.311,
+  "dof": 5
+ },
+ {
+  "name": "myCobot",
+  "slug": "mycobot",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.303,
+  "dof": 6
+ },
+ {
+  "name": "Koch",
+  "slug": "koch",
+  "frames": 72,
+  "w": 240,
+  "h": 240,
+  "reach_m": 0.255,
+  "dof": 5
+ }
+]
