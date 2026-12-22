@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="media/v7/hero_1920.jpg?v=14" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=18">
 <script>(function(d){d.classList.add("js");if(/[?#&,]shot/.test(location.href))d.classList.add("shot")})(document.documentElement)</script>
 <script src="assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
@@ -163,52 +163,18 @@
 
 <!-- 5 POLICY -->
 <section class="sec band" id="policy">
-  <div class="wrap policy">
+  <div class="wrap">
     <div class="policy-t">
       <h2 class="hs rv">One policy, conditioned on the embodiment</h2>
       <p class="step-p rv">The robot’s physical parameters enter the policy as one extra token, and the policy outputs joint position targets.</p>
     </div>
     <figure class="diagram rv">
-      <svg class="dg dg-h" viewBox="0 0 640 250" role="img" aria-labelledby="dgTitle">
-        <title id="dgTitle">Camera images, an instruction, the joint state and the embodiment token enter a vision-language backbone; an action expert trained by flow matching outputs a chunk of joint position targets.</title>
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#86868b"/></marker></defs>
-        <g class="dg-in">
-          <rect x="0" y="14" width="140" height="36" rx="18"/><text x="70" y="37">Camera images</text>
-          <rect x="0" y="62" width="140" height="36" rx="18"/><text x="70" y="85">Instruction</text>
-          <rect x="0" y="110" width="140" height="36" rx="18"/><text x="70" y="133">Joint state</text>
-        </g>
-        <g class="dg-tok">
-          <rect x="0" y="166" width="140" height="62" rx="16"/>
-          <text x="70" y="190">Embodiment token</text>
-          <g class="cells" transform="translate(22 202)"><rect width="12" height="11" rx="2.5" opacity=".85"/><rect x="12" width="12" height="11" opacity=".3"/><rect x="24" width="12" height="11" opacity=".6"/><rect x="36" width="12" height="11"/><rect x="48" width="12" height="11" opacity=".2"/><rect x="60" width="12" height="11" opacity=".7"/><rect x="72" width="12" height="11" opacity=".45"/><rect x="84" width="12" height="11" rx="2.5" opacity=".9"/></g>
-        </g>
-        <g class="dg-ar">
-          <path d="M146 32C170 32 166 100 190 108" marker-end="url(#ah)"/>
-          <path d="M146 80C168 80 170 112 190 117" marker-end="url(#ah)"/>
-          <path d="M146 128C166 128 170 128 190 126" marker-end="url(#ah)"/>
-          <path class="o" d="M146 197C172 197 166 142 190 135" marker-end="url(#ah)"/>
-        </g>
-        <g class="dg-box">
-          <rect x="196" y="46" width="176" height="150" rx="18"/>
-          <text class="t" x="284" y="88">Vision-language</text><text class="t" x="284" y="107">backbone</text>
-          <g transform="translate(213 132)"><rect width="11" height="10" rx="2.5"/><rect x="15" width="11" height="10" rx="2.5"/><rect x="30" width="11" height="10" rx="2.5"/><rect class="d" x="45" width="11" height="10" rx="2.5"/><rect class="d" x="60" width="11" height="10" rx="2.5"/><rect class="d" x="75" width="11" height="10" rx="2.5"/><rect class="d" x="90" width="11" height="10" rx="2.5"/><rect class="d" x="105" width="11" height="10" rx="2.5"/><rect class="o" x="131" width="11" height="10" rx="2.5"/></g>
-          <text class="s" x="284" y="166">Prefix tokens</text>
-        </g>
-        <path class="dg-ar1" d="M378 121H400" marker-end="url(#ah)"/>
-        <g class="dg-box">
-          <rect x="406" y="81" width="112" height="80" rx="18"/>
-          <text class="t" x="462" y="118">Action expert</text>
-          <text class="s" x="462" y="137">flow matching</text>
-        </g>
-        <path class="dg-ar1" d="M524 121H544" marker-end="url(#ah)"/>
-        <g class="dg-out">
-          <g transform="translate(551 92)"><rect width="14" height="12" rx="3"/><rect x="18" width="14" height="12" rx="3"/><rect x="36" width="14" height="12" rx="3"/><rect x="54" width="14" height="12" rx="3"/><rect x="72" width="14" height="12" rx="3"/></g>
-          <text class="t" x="594" y="128">Joint position</text><text class="t" x="594" y="146">targets</text>
-          <text class="s" x="594" y="165">next H steps</text>
-        </g>
-      </svg>
-      <svg class="dg dg-v" viewBox="0 0 360 428" role="img" aria-labelledby="dgTitleV">
-        <title id="dgTitleV">Camera images, an instruction, the joint state and the embodiment token enter a vision-language backbone; an action expert trained by flow matching outputs a chunk of joint position targets.</title>
+      <div class="clipbox pol-w">
+        <video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/policy.jpg" width="1920" height="880" aria-label="Camera images, an instruction, the joint state and the embodiment token enter a vision-language backbone; an action expert trained by flow matching outputs joint position targets for four robots in simulation: OMX with 5 joints, UR5e with 6, FANUC LR Mate with 6 and iiwa7 with 7. Each robot moves an object as its targets are drawn, one line per joint, and the embodiment token changes with the robot."><source src="media/v7/policy.mp4" type="video/mp4"></video>
+        <button class="vbtn" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/><path class="i-play" d="M5 2.8v12.4L15 9z"/></svg></button>
+      </div>
+      <svg class="dg dg-v" viewBox="0 0 360 412" role="img" aria-labelledby="dgTitleV">
+        <title id="dgTitleV">Camera images, an instruction, the joint state and the embodiment token enter a vision-language backbone; an action expert trained by flow matching outputs joint position targets, shown below for four robots.</title>
         <defs><marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#86868b"/></marker></defs>
         <g class="dg-in">
           <rect x="0" y="0" width="174" height="44" rx="22"/><text x="87" y="27">Camera images</text>
@@ -234,11 +200,12 @@
           <text class="s" x="180" y="338">flow matching</text>
         </g>
         <path class="dg-ar1" d="M180 360V380" marker-end="url(#ahv)"/>
-        <g class="dg-out">
-          <g transform="translate(137 388)"><rect width="14" height="12" rx="3"/><rect x="18" width="14" height="12" rx="3"/><rect x="36" width="14" height="12" rx="3"/><rect x="54" width="14" height="12" rx="3"/><rect x="72" width="14" height="12" rx="3"/></g>
-          <text class="t" x="180" y="422">Joint position targets, next H steps</text>
-        </g>
+        <text class="t" x="180" y="404">Joint position targets</text>
       </svg>
+      <div class="clipbox pol-t">
+        <video class="clip" data-play="loop" muted loop playsinline preload="none" disablepictureinpicture poster="media/v7/policy_tall.jpg" width="840" height="976" aria-label="The policy’s joint position targets, one line per joint, and the robots they control in simulation: OMX with 5 joints, UR5e with 6, FANUC LR Mate with 6 and iiwa7 with 7."><source src="media/v7/policy_tall.mp4" type="video/mp4"></video>
+        <button class="vbtn" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z"/><path class="i-play" d="M5 2.8v12.4L15 9z"/></svg></button>
+      </div>
     </figure>
   </div>
 </section>

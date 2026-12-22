@@ -322,14 +322,19 @@ html:not(.js) .more{display:none}
 @media (min-width:735px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1069px){.facts{grid-template-columns:.8fr .9fr 1.5fr 1.6fr 2.5fr .9fr;column-gap:26px;margin-top:26px}}
 
-/* ---------- 5 policy: a half-page row ---------- */
+/* ---------- 5 policy: the heading row, then the loop on a white panel (phones: the diagram, then the four robots) ---------- */
 #policy{padding-block:calc(var(--sec) * .7)}
-.policy{display:grid;gap:28px;align-items:center}
-@media (min-width:900px){.policy{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}}
-.dg{width:100%;height:auto}
-.dg-h{max-width:640px;margin-left:auto}
+@media (min-width:900px){
+  .policy-t{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:56px;align-items:baseline}
+  .policy-t .step-p{margin-top:0;max-width:36em}
+}
+.diagram{margin-top:28px}
+.diagram .clipbox{background:var(--page);border-radius:22px;overflow:hidden}
+.diagram .pol-w{aspect-ratio:1920/880}
+.diagram .pol-t{display:none;aspect-ratio:840/976;max-width:480px;margin:14px auto 0}
+.dg{width:100%;height:auto;overflow:visible}
 .dg-v{display:none;max-width:400px;margin:0 auto}
-@media (max-width:734px){.dg-h{display:none}.dg-v{display:block}}
+@media (max-width:899px){.diagram .pol-w{display:none}.diagram .pol-t,.dg-v{display:block}}
 .dg text{font:500 12.5px var(--font);fill:var(--ink);text-anchor:middle;letter-spacing:-.008em}
 .dg text.t{font-weight:600;font-size:13.5px;letter-spacing:-.014em}
 .dg text.s{font-weight:400;font-size:11.5px;fill:var(--ink2);letter-spacing:0}
@@ -345,7 +350,6 @@ html:not(.js) .more{display:none}
 .dg-box g rect.o{fill:var(--orange)}
 .dg-ar path,.dg-ar1{fill:none;stroke:#86868b;stroke-width:1.3}
 .dg-ar path.o{stroke:var(--orange)}
-.dg-out rect{fill:var(--ink)}
 
 /* ---------- 6 results ---------- */
 .sim{padding-bottom:calc(var(--sec) * .5)}
