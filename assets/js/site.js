@@ -819,7 +819,8 @@ const FACTS = {
     /* ---- the panel ---- */
     var panel = h("div", "vw-panel"), head = h("div", "vw-head"), scroll = h("div", "vw-scroll"), reset = h("button", "vw-reset", "Reset");
     reset.type = "button"; reset.disabled = true;
-    head.appendChild(h("span", "", "Design variables")); head.appendChild(reset);
+    var headT = h("span", "", "Design variables "); headT.appendChild(h("small", "", "a subset"));
+    head.appendChild(headT); head.appendChild(reset);
     panel.appendChild(head); panel.appendChild(scroll);
     var active = null;
 
